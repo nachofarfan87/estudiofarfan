@@ -862,7 +862,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       const doc = new DOMParser().parseFromString(html, 'text/html');
       if (doc && doc.body) text = doc.body.textContent || html;
     } catch(e){}
-    const re = /UMA\s+([A-Za-zÁÉÍÓÚáéíóúÜüÑñ]+)?\s*\$\s*([\d.,]+)/i;
+    // Admite "UMA desde Diciembre $59.084,00" (y variantes con de/del/vigente).
+    const re = /UMA\s+(?:(?:desde|de|del|vigente|a\s+partir\s+de)\s+)*([A-Za-zÁÉÍÓÚáéíóúÜüÑñ]+)?\s*\$\s*([\d.,]+)/i;
     const m = text.match(re);
     if (m){
       const valor = parseArgNumber(m[2]);
