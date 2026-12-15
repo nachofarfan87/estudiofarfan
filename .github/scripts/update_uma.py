@@ -45,7 +45,11 @@ def parse_arg_number(s):
 
 def extract(html):
     text = re.sub(r"<[^>]+>", " ", html)   # quitar etiquetas -> texto plano
-    m = re.search(r"UMA\s+([A-Za-zÁÉÍÓÚáéíóúÜüÑñ]+)?\s*\$\s*([\d.,]+)", text, re.I)
+    # El Colegio escribe "UMA desde Diciembre $59.084,00": admitimos palabras de
+    # relleno (desde / de / del / vigente) antes del mes, para que un cambio de
+    # redacción no vuelva a frenar la actualización sin avisar.
+    m = re.search(r"UMA\s+(?:(?:desde|de|del|vigente|a\s+partir\s+de)\s+)*"
+                  r"([A-Za-zÁÉÍÓÚáéíóúÜüÑñ]+)?\s*\$\s*([\d.,]+)", text, re.I)
     if m:
         valor = parse_arg_number(m.group(2))
         if valor and valor > 1000:
